@@ -1,5 +1,7 @@
 #:schema https://www.schemastore.org/prek.json
 
+default_install_hook_types = ["pre-commit", "commit-msg"]
+
 [[repos]]
 repo = "builtin"
 hooks = [
@@ -13,6 +15,7 @@ hooks = [
     { id = "check-shebang-scripts-are-executable" },
     { id = "check-symlinks" },
     { id = "destroyed-symlinks" },
+    { id = "deny-pattern", name = "em dash: use a colon, comma or full stop", args = ['\x{2014}'], stages = ["pre-commit", "commit-msg"] },
 ]
 
 [[repos]]
