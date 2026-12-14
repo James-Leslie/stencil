@@ -1,21 +1,16 @@
-# Hooks that apply to the whole repo. Language-specific hooks live in
-# backend/prek.toml and web/prek.toml, which prek discovers and runs with
-# that directory as the working directory.
 [[repos]]
 repo = "builtin"
 hooks = [
     { id = "trailing-whitespace" },
     { id = "end-of-file-fixer" },
     { id = "check-added-large-files" },
+    { id = "check-merge-conflict" },
+    { id = "mixed-line-ending", args = ["--fix=lf"] },
 ]
 
 [[repos]]
-repo = "https://github.com/hukkin/mdformat"
-rev = "1.0.0"
+repo = "local"
 hooks = [
-    # mdformat-gfm adds GitHub-flavored support (tables, task lists,
-    # strikethrough) so README constructs survive formatting. Vendored agent
-    # skills are excluded: they belong to their upstream and skills-lock.json
-    # tracks them by hash, so reformatting them would read as drift.
-    { id = "mdformat", additional_dependencies = ["mdformat-gfm"], exclude = '^\.agents/skills/' },
+    { id = "oxfmt", name = "oxfmt", entry = "oxfmt", language = "system", files = '\.md$' },
+    { id = "no-unsolicited-markdown", name = "no unsolicited markdown", language = "fail", entry = "Markdown here is for people: README.md, CLAUDE.md and skills. Put a lesson in code, a type, a check or a test instead.", files = '\.md$', exclude = '(^|/)(README|CLAUDE)\.md$|^\.claude/skills/' },
 ]

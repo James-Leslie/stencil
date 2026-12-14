@@ -1,6 +1,7 @@
 min_version = "2026.12.8"
 
 [tools]
+"aqua:oxc-project/oxc/oxfmt" = "0.82.0"
 prek = "0.6.1"
 
 [hooks]
