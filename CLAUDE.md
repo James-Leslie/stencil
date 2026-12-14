@@ -1,51 +1,55 @@
 # stencil
 
-A project template: FastAPI and Svelte, served from one origin.
+Stencil is a template, not a project: nothing here runs, and every file is copied into
+each project made from it. A change here changes how agents work in all of them, so hold
+it to the standard it sets.
 
-## Orientation
+Users create a repo from this template, and run `/scaffold` to set it up as their own.
 
-Two services, deployed together:
+## Where things are
 
-- `backend/`: FastAPI app
-- `web/`: Svelte + Vite app
+| Where       | What is there                                        |
+| ----------- | ---------------------------------------------------- |
+| `README.md` | Human-friendly explanation of what this project _is_ |
+| `prek.toml` | Checks on every file, whatever its language          |
+| `mise.toml` | The tools every project starts with, and `check`     |
+| `.claude/`  | Agent skills, hooks and settings                     |
 
-## Dev tools
+The table above lists only the root. For a subfolder, create a CLAUDE.md inside it:
+agents find it as they work there.
 
-All dev tools used in this project are managed by [mise](mise.jdx.dev/llms.txt). Common
-mise CLI commands include:
-
-- `mise use <dep>@<version>`: Add a mise-managed dependency to the project
-- `mise install`: Install project dependencies
-- `mise up`: Update project dependencies
-
-Unless otherwise specified, all dev tools listed below are managed by mise:
-
-- [prek](https://prek.j178.dev/llms.txt)
-- [uv](https://docs.astral.sh/uv/llms.txt)
-- [pnpm](https://pnpm.io/motivation)
-
-## Conventions
-
-- Dependencies go through `uv add` and `pnpm add`, never hand-edited manifests.
-- Tools are pinned in `mise.toml`; add them with `mise use --pin <tool>@latest`.
-- `prek` runs on commit. `prek run --all-files` to run it by hand.
-
-## Documentation
-
-Markdown is not scratch space. Don't create, expand or restructure `CLAUDE.md`,
-`README.md` or any other markdown file unless asked. Say what you think is
-missing and let me decide. Two descriptions of one thing drift apart, and the
-code is the one that can't.
-
-Never use em dashes: not in code, comments, markdown or commit messages.
-
-## Comments
-
-Keep them short. Comment what the code can't say, and never restate the line
-beneath it: a named function, constant or type is already its own description.
-Prefer deleting a stale comment to updating it.
+Before working in a directory, read the nearest one above the files you'll touch. They
+load on their own only when you open a file with Read or Edit, never through `cat`,
+`grep` or `sed`, so read them with Read, and name them in a subagent's brief.
 
 ## Tech stack
 
-- [Svelte](https://svelte.dev/llms.txt)
-- [Vite](https://vite.dev/llms.txt)
+- **[mise](https://mise.jdx.dev/llms.txt)** pins every tool in `mise.toml` and runs
+  every task. Install nothing any other way. `mise tasks` lists the tasks.
+- **[prek](https://prek.j178.dev/llms.txt)** runs the checks in each `prek.toml` on
+  commit. `mise run check` runs every check on every file.
+- **Dependencies** go in through each component's package manager, such as `uv add` or
+  `bun add`, never by editing a manifest by hand.
+
+| Command                        | What it does                                                                      |
+| ------------------------------ | --------------------------------------------------------------------------------- |
+| `mise install`                 | Installs every tool, the git hooks and every component's dependencies             |
+| `mise run check`               | Runs every check on every file                                                    |
+| `mise use --pin <tool>@latest` | Adds a tool at its newest version, as an exact pin                                |
+| `mise outdated --bump`         | Lists the tools that are behind. Changes nothing                                  |
+| `mise up --bump <tools>`       | Updates and re-pins the tools named. Without names it bumps your global tools too |
+
+## How you work
+
+Agents copy whatever they find in the code. A corner cut today becomes the pattern
+tomorrow, and every copy makes the next one more likely, so build things right the first
+time.
+
+- **Code explains itself** through names, types and structure. Where it can't, because
+  of something we can't change (a vendor quirk, a spec rule, a licence), a short comment
+  says why. Never justify a workaround in a comment; fix its cause. `/no-comments`
+  cleans up what slips through.
+- **Markdown fills the gaps** the code leaves, and only those. Every line of a
+  `README.md` or `CLAUDE.md` is read again and again, so it isn't a dumping ground:
+  never write Markdown to record what you did or decided. Say what you think is missing
+  and let the user decide. `/no-docs` cleans up what slips through.
