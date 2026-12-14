@@ -5,14 +5,14 @@ for success. A project made from it produces good code from the first commit, do
 bloat itself with comments, docs or tests as it grows, and never gets in the way of
 agents building beautiful things.
 
-It prescribes no tech stack. Two tools are fixed: [mise] installs every other tool and
-runs every task, and [prek] runs the checks on commit. So whatever a project becomes,
-it's set up in one step on any machine: clone it, then `mise install`. The language,
+It prescribes no tech stack. Two tools are fixed: mise installs every other tool and
+runs every task, and prek runs the checks on commit. So whatever a project becomes, it's
+set up in one step on any machine: clone it, then `mise install`. The language,
 framework and layout are decided per project by `/scaffold`.
 
 ## Start a project
 
-You need [mise], plus `gh` and Claude Code for the first and last steps. The rest comes
+You need mise, plus `gh` and Claude Code for the first and last steps. The rest comes
 from `mise install`.
 
 ```sh
@@ -50,6 +50,3 @@ rewrites this README for the new project and deletes itself.
 - [prek](https://prek.j178.dev)
 - [All Code Is Slop (Except Mine)](https://ai.engineer/talks/O_zcc6Xl12g-all-code-is-slop-except-mine),
   Lauren Tan's talk that shaped the principles
-
-[mise]: https://mise.jdx.dev
-[prek]: https://prek.j178.dev
