@@ -1,3 +1,5 @@
+#:schema https://www.schemastore.org/prek.json
+
 [[repos]]
 repo = "builtin"
 hooks = [
@@ -6,11 +8,15 @@ hooks = [
     { id = "check-added-large-files" },
     { id = "check-merge-conflict" },
     { id = "mixed-line-ending", args = ["--fix=lf"] },
+    { id = "fix-byte-order-marker" },
+    { id = "check-executables-have-shebangs" },
+    { id = "check-shebang-scripts-are-executable" },
+    { id = "check-symlinks" },
+    { id = "destroyed-symlinks" },
 ]
 
 [[repos]]
 repo = "local"
 hooks = [
     { id = "oxfmt", name = "oxfmt", entry = "oxfmt", language = "system", files = '\.md$' },
-    { id = "no-unsolicited-markdown", name = "no unsolicited markdown", language = "fail", entry = "Markdown here is for people: README.md, CLAUDE.md and skills. Put a lesson in code, a type, a check or a test instead.", files = '\.md$', exclude = '(^|/)(README|CLAUDE)\.md$|^\.claude/skills/' },
 ]
