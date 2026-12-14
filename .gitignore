@@ -1,19 +1,10 @@
-# Python-generated files
-__pycache__/
-*.py[oc]
-build/
-dist/
-wheels/
-*.egg-info
-
-# Virtual environments
-.venv
-
-# Secrets. .env is hand-written, .env.local holds machine-specific overrides.
 .env
 .env.*
 !.env.example
 
-# mise local overrides
-.mise.local.toml
 mise.local.toml
+
+.claude/settings.local.json
+.claude/worktrees/
+
+.DS_Store
