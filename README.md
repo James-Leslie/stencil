@@ -1,108 +1,55 @@
-# Stencil
+# stencil
 
-A project template: **FastAPI** and **Svelte 5**, deployed together so `/api`
-and the app share an origin. No deployment platform is assumed.
+Stencil is the template every new project starts from: a foundation that sets agents up
+for success. A project made from it produces good code from the first commit, doesn't
+bloat itself with comments, docs or tests as it grows, and never gets in the way of
+agents building beautiful things.
 
-- `backend/`: FastAPI, packaged by [uv], type-checked by `ty`, linted by ruff.
-- `web/`: Svelte 5 + Vite + TypeScript, on [pnpm], formatted by Prettier.
+It prescribes no tech stack. Two tools are fixed: [mise] installs every other tool and
+runs every task, and [prek] runs the checks on commit. So whatever a project becomes,
+it's set up in one step on any machine: clone it, then `mise install`. The language,
+framework and layout are decided per project by `/scaffold`.
 
-Every tool is pinned in `mise.toml`, so a clone, a CI run and a new machine all
-resolve the same toolchain. [prek] runs the hooks on commit and GitHub Actions
-runs the same checks on the same pinned versions.
+## Start a project
 
-## 0. Prerequisites
-
-Just [mise]. It installs and manages everything else this project needs:
-Python, uv, node, pnpm and prek.
-
-If you haven't set up mise yet, follow the one-time machine setup:
-**[Dev Environment Setup](https://gist.github.com/James-Leslie/41caf391299dee81b91bd01a8fa156f8)**.
-
-## 1. Getting started
-
-Create a new repo from this template with the GitHub CLI:
+You need [mise], plus `gh` and Claude Code for the first and last steps. The rest comes
+from `mise install`.
 
 ```sh
-gh repo create my-project --template James-Leslie/stencil --private --clone
+gh repo create <name> --template James-Leslie/stencil --private --clone
+cd <name>
+mise trust && mise install
+claude "/scaffold <what you're building>"
 ```
 
-Then, from the new repo:
+`/scaffold` interviews you about the client, the problem and the solution, proposes a
+plan, builds it, and proves that a fresh clone installs and passes its checks. It then
+rewrites this README for the new project and deletes itself.
 
-```sh
-mise trust
-mise install
-```
+## Principles
 
-That's the whole setup. `mise install` installs the pinned tools, and its
-`postinstall` hook does the rest: `prek install` wires up the git hooks and
-`mise deps install` installs both services' dependencies (uv in `backend/`,
-pnpm in `web/`).
+1. **One step to set up.** Clone, then `mise install`, on any machine. mise is the only
+   installer, every tool is pinned exactly, and no tool quietly needs a runtime nobody
+   asked for. The same checks run on commit, in `mise run check` and in CI.
+2. **Build it right the first time.** Agents copy whatever they find, so a corner cut
+   today becomes tomorrow's pattern, and every bad pattern copied makes the next copy
+   more likely.
+3. **Code explains itself.** Names, types and structure carry the meaning. A comment
+   only says why something we can't change forces our hand.
+4. **Markdown fills the gaps** the code leaves, and only those. It is never a record of
+   what an agent did or decided.
+5. **A preference that will come back becomes a check**, whose message names the fix,
+   rather than prose. `/codify` decides, and proposes before it changes anything.
+6. **Guide, don't block.** Where a check can't tell what a person meant, guidance and a
+   cleanup skill do the job instead, and an agent can always say what it thinks is
+   missing and let you decide.
 
-Secrets are not in the repo. Copy `.env.example` to `.env` and fill it in; mise
-loads it for both services. `.env.local` is loaded on top, for machine-specific
-overrides or values pulled from a host's CLI.
+## References
 
-## 2. Making it yours
-
-- [ ] Rename the Python package: `[project].name` in `backend/pyproject.toml`
-  (currently `core`), the `src/core/` directory, and the `core.server:app`
-  entrypoints in `backend/pyproject.toml` and `backend/server.py`.
-- [ ] Set `[project].description` in `backend/pyproject.toml`.
-- [ ] Set the `<title>` in `web/index.html` and swap `web/public/favicon.svg`.
-- [ ] Rename `.claude/skills/stencil-lsp/` and its `name` in `plugin.json`.
-- [ ] Update this README, `CLAUDE.md`, and the two service `CLAUDE.md` files.
-- [ ] Choose a license. `LICENSE` ships as MIT; replace it if you want
-  something else.
-- [ ] Freshen the pins: `mise up`, then `uv sync -U` and `pnpm up --latest`.
-- [ ] Run `mise run check` and `prek run --all-files` to confirm it's green.
-
-## 3. Everyday commands
-
-```sh
-mise dev      # both dev servers
-mise api      # FastAPI alone, on :8000
-mise web      # Vite alone, on :5173
-mise check    # type-check both services
-mise build    # production build of the web app
-
-uv add <pkg>              # backend runtime dependency (run in backend/)
-pnpm add <pkg>            # web dependency (run in web/)
-mise use --pin <tool>@latest   # add or bump a mise-managed tool
-```
-
-Vite proxies `/api` to the backend in dev, so the two services share an origin
-and a session cookie keeps working. Reproduce that in production with whatever
-your host offers: `web/dist` served as static files, `uv run fastapi run` for
-the backend, and `/api` routed to it.
-
-## 4. What runs on commit
-
-`prek` discovers three configs and runs each with its own directory as the
-working directory:
-
-| Config              | Hooks                                                   |
-| ------------------- | ------------------------------------------------------- |
-| `prek.toml`         | whitespace and EOF fixers, large-file guard, `mdformat` |
-| `backend/prek.toml` | `ruff` lint + format, `ty` type check, agent-skill sync |
-| `web/prek.toml`     | `prettier`                                              |
-
-CI runs the same hooks with `prek run --all-files`, so a green local commit is a
-green CI run.
-
-## 5. Agent tooling
-
-- `CLAUDE.md` at the root and in each service carries the conventions.
-- `.claude/skills/stencil-lsp/` points Claude at the same language servers CI
-  uses: `ty` for Python, `svelteserver` and `typescript-language-server` for the
-  web app.
-- Svelte skills are vendored in `.agents/skills/` and symlinked into
-  `.claude/skills/`, tracked by `skills-lock.json`.
-- The `library-skills` hook in `backend/prek.toml` syncs skills shipped by
-  installed Python packages (FastAPI ships one) whenever dependencies change.
-- `.claude/hooks/session-start.sh` rebuilds the toolchain in Claude Code cloud
-  sessions, which start from a fresh clone each time. It's a no-op locally.
+- [mise](https://mise.jdx.dev)
+- [prek](https://prek.j178.dev)
+- [All Code Is Slop (Except Mine)](https://ai.engineer/talks/O_zcc6Xl12g-all-code-is-slop-except-mine),
+  Lauren Tan's talk that shaped the principles
 
 [mise]: https://mise.jdx.dev
-[pnpm]: https://pnpm.io
 [prek]: https://prek.j178.dev
-[uv]: https://docs.astral.sh/uv/
