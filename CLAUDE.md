@@ -47,9 +47,9 @@ time.
 
 - **Code explains itself** through names, types and structure. Where it can't, because
   of something we can't change (a vendor quirk, a spec rule, a licence), a short comment
-  says why. Never justify a workaround in a comment; fix its cause. `/no-comments`
-  cleans up what slips through.
+  says why. Never justify a workaround in a comment; fix its cause. `/prune` cleans up
+  what slips through.
 - **Markdown fills the gaps** the code leaves, and only those. Every line of a
   `README.md` or `CLAUDE.md` is read again and again, so it isn't a dumping ground:
   never write Markdown to record what you did or decided. Say what you think is missing
-  and let the user decide. `/no-docs` cleans up what slips through.
+  and let the user decide. `/prune` cleans up what slips through.
