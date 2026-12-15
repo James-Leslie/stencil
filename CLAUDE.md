@@ -29,7 +29,7 @@ load on their own only when you open a file with Read or Edit, never through `ca
 - **[prek](https://prek.j178.dev/llms.txt)** runs the checks in each `prek.toml` on
   commit. `mise run check` runs every check on every file.
 - **Dependencies** go in through each component's package manager, such as `uv add` or
-  `bun add`, never by editing a manifest by hand.
+  `bun add`, never by editing a manifest by hand, so the lockfile stays in step.
 
 | Command                        | What it does                                                                      |
 | ------------------------------ | --------------------------------------------------------------------------------- |

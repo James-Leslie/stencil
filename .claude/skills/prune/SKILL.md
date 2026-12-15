@@ -64,7 +64,8 @@ Delete everything else, including:
 - Filler: introductions, summaries of what follows, and capitals or bold that shout what
   the sentence already says.
 
-When you're unsure whether a comment or a line qualifies, delete it.
+When you're unsure whether a comment or a line qualifies, leave it and list it in your
+report.
 
 ## Tests
 
@@ -98,5 +99,5 @@ rule it stated.
 ## Report
 
 Say what you cut, which tests you split or moved, which cuts you proposed in `CLAUDE.md`
-files, which code you made obvious, which rules you passed to `/codify`, and which code
-you reported for reshaping.
+files, which code you made obvious, which rules you passed to `/codify`, which code you
+reported for reshaping, and what you were unsure about.
