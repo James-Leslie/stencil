@@ -98,10 +98,10 @@ cover the rest.
 
 ## 5. Finish
 
-Prove the one-step setup: clone the repo into the scratchpad and run `mise install` then
-`mise run check` there, since your own working tree hides missing files and tools. Then
-tell the user what's left: anything a person must install or sign in to outside mise,
-and anything you agreed to leave for later.
+Prove it's done: clone the repo into the scratchpad and confirm everything under "Done
+when" in `references/foundation.md` there, since your own working tree hides missing
+files and tools. Then tell the user what's left: anything a person must install or sign
+in to outside mise, and anything you agreed to leave for later.
 
 This skill will self-destruct in five seconds: delete `.claude/skills/scaffold/` in the
 last commit. The project never needs it again.
