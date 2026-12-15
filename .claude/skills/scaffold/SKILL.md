@@ -47,6 +47,8 @@ Describe the solution in plain terms, before choosing any tools:
 
 - **What users do**: the two or three things that matter most, the ones that bring about
   the change from step 1. The first becomes the first test.
+- **How it looks and feels**, if it has a UI: the impression it should give, and an app
+  or brand to take after, so its design isn't left to a styling library's defaults.
 - **The components**: each piece that runs on its own, such as an API, a web app, a CLI,
   a worker or infrastructure. Say how they talk to each other, and which may depend on
   which.
@@ -97,7 +99,8 @@ finish with `CLAUDE.md` and `README.md`, which describe everything else. For eac
 
 1. **Propose it**: what you'd build next and why, in a line or two. Let the user weigh
    in.
-2. **Build it**, stage it, and open it in the user's editor.
+2. **Build it**, stage it, and open it in the user's editor. If it has a UI, look at it
+   in a browser too: tests can't tell you it's blank or ugly.
 3. **Walk them through it**: what each part is for, not line by line, and how it keeps
    the project producing good code as it grows, such as the mistake it stops or the
    feedback it gives.
