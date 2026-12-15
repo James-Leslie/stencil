@@ -15,9 +15,8 @@ their editor open beside a Claude Code session. The loop is as follows:
    requests changes or makes them by hand. Their edits show as unstaged: read them
    before you reply, and build on them.
 4. **Repeat steps 2-3** until you are both happy.
-5. **Commit the step on its own**, with only its files (`git commit -- <files>`), saying
-   what changed and why. If there is more to do, go back to (1). When the work is done,
-   push it.
+5. **Commit the step on its own**, with only its files (`git commit -- <files>`). If
+   there is more to do, go back to (1). When the work is done, push it.
 
 ## The user's editor
 
