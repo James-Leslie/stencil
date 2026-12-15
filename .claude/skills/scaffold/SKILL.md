@@ -38,8 +38,7 @@ Get the problem clear enough that a new teammate could explain why the project e
 Describe the solution in plain terms, before choosing any tools:
 
 - **What users do**: the two or three things that matter most, the ones that bring about
-  the change from step 1. The first becomes the first test, and each becomes a flow in
-  the `verify` skill.
+  the change from step 1. The first becomes the first test.
 - **The components**: each piece that runs on its own, such as an API, a web app, a CLI,
   a worker or infrastructure. Say how they talk to each other, and which may depend on
   which.
@@ -93,8 +92,7 @@ finish with `CLAUDE.md` and `README.md`, which describe everything else. For eac
 4. **Commit it** once they're happy, then go back to 1.
 
 `references/foundation.md` says what the root and every component need. Each component's
-guide, `references/github-actions.md`, `references/verify.md` and `references/docs.md`
-cover the rest.
+guide, `references/github-actions.md` and `references/docs.md` cover the rest.
 
 ## 5. Finish
 
