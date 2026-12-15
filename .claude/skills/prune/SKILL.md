@@ -1,14 +1,14 @@
 ---
 name: prune
-description: Cut comments and Markdown that don't earn their place.
+description: Cut comments, Markdown and tests that don't earn their place.
 argument-hint: "[files or paths; default: changes since origin/main]"
 ---
 
 # prune
 
 Code explains itself. Comments and Markdown fill only the gaps it can't close, and a gap
-is never a given: first ask whether better names, types or structure would close it. Cut
-everything that doesn't earn its place.
+is never a given: first ask whether better names, types or structure would close it. A
+test earns its place only by catching a bug. Cut everything that doesn't earn its place.
 
 ## Scope
 
@@ -66,6 +66,24 @@ Delete everything else, including:
 
 When you're unsure whether a comment or a line qualifies, delete it.
 
+## Tests
+
+A test stays only if it would catch a bug coming back: wrong data shown or saved, a
+broken permission, a crash. Delete everything else, including:
+
+- Tests of preferences, such as a title, a label, wording or a layout. If the only way a
+  test fails is a deliberate change, it guards a preference.
+- Tests that restate the code, or work out the expected value with the code's own
+  helpers, constants or formula. They agree with the code whether it is right or not.
+- Near-duplicates that drive the same path with different values.
+
+Some tests are worth keeping but are written badly. Split one that checks several rules
+into one test per rule, so a failure names the rule that broke. Move one that reaches
+into internals to go through the real entry point, so it survives refactoring.
+
+When you're unsure whether a test catches anything, don't guess: break the rule it
+guards, run it, and restore the code. Keep it only if it failed.
+
 ## Clutter that points at a problem
 
 A comment or a passage explaining surprising code we own means the code itself is wrong.
@@ -79,5 +97,6 @@ rule it stated.
 
 ## Report
 
-Say what you cut, which cuts you proposed in `CLAUDE.md` files, which code you made
-obvious, which rules you passed to `/codify`, and which code you reported for reshaping.
+Say what you cut, which tests you split or moved, which cuts you proposed in `CLAUDE.md`
+files, which code you made obvious, which rules you passed to `/codify`, and which code
+you reported for reshaping.

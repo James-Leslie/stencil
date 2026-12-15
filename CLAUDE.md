@@ -56,7 +56,7 @@ time.
 - **Tests catch bugs**, not preferences: wrong data shown or saved, a broken permission,
   a crash. A test that could only fail through a deliberate change, such as a new title
   or label, guards a preference: don't write it. Test through the real entry points, so
-  tests survive refactoring.
+  tests survive refactoring. `/prune` cleans up what slips through.
 - **Change the primitive, don't fork it.** When something similar exists, such as a
   dropdown, a table or a database helper, redesign it to serve both uses, then build on
   it. A near-copy becomes two patterns for the next agent to choose between.
