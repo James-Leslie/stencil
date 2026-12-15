@@ -23,4 +23,5 @@ hooks = [
 repo = "local"
 hooks = [
     { id = "oxfmt", name = "oxfmt", entry = "oxfmt", language = "system", files = '\.md$' },
+    { id = "actionlint", name = "actionlint", entry = "actionlint", language = "system", files = '^\.github/workflows/' },
 ]
