@@ -131,10 +131,12 @@ guide, `references/github-actions.md` and `references/docs.md` cover the rest.
 
 Prove it's done: clone the repo into the scratchpad and confirm everything under "Done
 when" in `references/foundation.md` there, since your own working tree hides missing
-files and tools. Then prove it in CI, which runs on another, often slower, machine and
-finds what a clone can't, such as a test that only passes on a fast laptop: with the
-user's OK, push the branch, open a pull request, and wait for CI to pass. Fix each
-failure at its cause, where every machine gets the fix.
+files and tools. Follow the README's steps there exactly as a person would, and use the
+app they start: a step you only reasoned about is one nobody has run. Then prove it in
+CI, which runs on another, often slower, machine and finds what a clone can't, such as a
+test that only passes on a fast laptop: with the user's OK, push the branch, open a pull
+request, and wait for CI to pass. Fix each failure at its cause, where every machine
+gets the fix.
 
 Then tell the user what's left: anything a person must install or sign in to outside
 mise, and the features to build next.
