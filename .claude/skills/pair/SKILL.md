@@ -1,7 +1,6 @@
 ---
 name: pair
 description: Build something with the user, one reviewed step at a time.
-disable-model-invocation: true
 ---
 
 # pair
