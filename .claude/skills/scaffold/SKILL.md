@@ -131,8 +131,13 @@ guide, `references/github-actions.md` and `references/docs.md` cover the rest.
 
 Prove it's done: clone the repo into the scratchpad and confirm everything under "Done
 when" in `references/foundation.md` there, since your own working tree hides missing
-files and tools. Then tell the user what's left: anything a person must install or sign
-in to outside mise, and the features to build next.
+files and tools. Then prove it in CI, which runs on another, often slower, machine and
+finds what a clone can't, such as a test that only passes on a fast laptop: with the
+user's OK, push the branch, open a pull request, and wait for CI to pass. Fix each
+failure at its cause, where every machine gets the fix.
+
+Then tell the user what's left: anything a person must install or sign in to outside
+mise, and the features to build next.
 
 This skill will self-destruct in five seconds: delete `.claude/skills/scaffold/` in the
 last commit. The project never needs it again.
