@@ -92,6 +92,23 @@ Choose:
 - **CI**: it always runs `mise run check`. Settle what else it does, such as deploying,
   and where to.
 
+Then have the whole plan reviewed before anything is built on it, since changing the
+stack mid-build throws work away. Write it up: the problem, the solution, and each
+choice in a line with its reason. Brief a subagent with steps 1 and 2 and the choices,
+but not your case for them, so it judges them afresh. Have it read `CLAUDE.md` and
+`references/foundation.md`, which hold stencil's ethos, then research each choice as it
+stands today, and report:
+
+- **Choices that fight the ethos**, such as a tool mise can't pin, a framework with many
+  ways to do one thing, or tests that can't fit the 5-second ceiling.
+- **Choices that don't fit together**, such as a formatter that can't read another
+  tool's files, or a library with no release for the pinned language version.
+- **Choices agents would handle worse** than an alternative, and why.
+- **Gaps**: anything step 2 needs that no choice covers.
+
+Show the user the plan, what the reviewer found, and what you'd change because of it.
+Build once they agree.
+
 ## 4. Build it together
 
 Build the project one piece at a time, following `/pair`. Start with the tools, and
@@ -99,11 +116,12 @@ finish with `CLAUDE.md` and `README.md`, which describe everything else. For eac
 
 1. **Propose it**: what you'd build next and why, in a line or two. Let the user weigh
    in.
-2. **Build it**, stage it, and open it in the user's editor. If it has a UI, look at it
-   in a browser too: tests can't tell you it's blank or ugly.
+2. **Build it**, stage it, open it in the user's editor, and start its reviewer, who
+   also holds it to `references/foundation.md` and the part's guide. If it has a UI,
+   look at it in a browser too: tests can't tell you it's blank or ugly.
 3. **Walk them through it**: what each part is for, not line by line, and how it keeps
    the project producing good code as it grows, such as the mistake it stops or the
-   feedback it gives.
+   feedback it gives. Then what the reviewer found, and what you did about it.
 4. **Commit it** once they're happy, then go back to 1.
 
 `references/foundation.md` says what the root and every component need. Each component's

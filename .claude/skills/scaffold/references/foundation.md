@@ -21,6 +21,8 @@ easier to ignore.
   `prek.toml`. Each part gets its own `prek.toml` with the strictest formatter, linter
   and type checker its stack has, checks on what may import what and on unused code, and
   every rule that catches comment slop. Run `prek list --refresh` after adding one.
+  Prove each check fires: give it a deliberate mistake, watch it fail with a message
+  that names the fix, then delete the mistake.
 - **Formatting is never a choice.** See `.oxfmtrc.json` and `.editorconfig`: a formatter
   owns every kind of file.
 - **The code is shaped by the domain.** Its nouns become types, and the boundaries
@@ -31,7 +33,8 @@ easier to ignore.
 - **Checks and tests need no secrets.** Tests use local stand-ins, so CI and a fresh
   clone pass without real keys. The app itself may need them: `.env.example` lists every
   variable, real values go in the gitignored `.env`, and the app says which is missing.
-  Local services run in `docker-compose.yml`.
+  Local services run in `docker-compose.yml`, listening only on `127.0.0.1`, and on a
+  port other than the service's default, which another project may already hold.
 - **Markdown fills the gaps.** See `CLAUDE.md`. A part gets its own `CLAUDE.md` only for
   what the root doesn't say, such as how its tests set up data. Delete any `CLAUDE.md`
   or `README.md` a generator wrote.

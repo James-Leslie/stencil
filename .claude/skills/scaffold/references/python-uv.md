@@ -3,11 +3,13 @@
 ## Fixed
 
 mise pins Python and uv, and uv never fetches a Python of its own. Write `<dir>/uv.toml`
-before running `uv init`, or uv finds whichever Python is on `PATH`:
+before running `uv init`, or uv finds whichever Python is on `PATH`. It also refuses
+package versions less than a day old, which is when most malicious releases are caught:
 
 ```toml
 python-preference = "only-system"
 python-downloads = "never"
+exclude-newer = "1 day"
 ```
 
 Run `uv init` with `--no-pin-python`, so `mise.toml` holds the only Python pin.
@@ -29,7 +31,9 @@ the project settles into:
 - **Framework**: such as FastAPI, Litestar or Django.
 - **Type checker**: such as ty, Pyright or mypy, in its strictest mode.
 - **Linter and formatter**: such as Ruff. Skip its docstring rules (`D`), which demand
-  the comments this template deletes.
+  the comments this template deletes, and its copyright header rule (`CPY`). With a
+  framework that reads annotations at runtime, such as FastAPI or Pydantic, skip `TC001`
+  to `TC003` too: they move imports where the framework can't see them.
 - **What may import what**: such as import-linter or Tach.
 - **Unused code**: such as Vulture.
 - **Tests**: such as pytest, with pytest-timeout for the per-test limit.

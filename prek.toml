@@ -6,22 +6,24 @@ default_stages = ["pre-commit"]
 [[repos]]
 repo = "builtin"
 hooks = [
-    { id = "trailing-whitespace" },
-    { id = "end-of-file-fixer" },
-    { id = "check-added-large-files" },
-    { id = "check-merge-conflict" },
-    { id = "mixed-line-ending", args = ["--fix=lf"] },
-    { id = "fix-byte-order-marker" },
-    { id = "check-executables-have-shebangs" },
-    { id = "check-shebang-scripts-are-executable" },
-    { id = "check-symlinks" },
-    { id = "destroyed-symlinks" },
-    { id = "deny-pattern", name = "em dash: use a colon, comma or full stop", args = ['\x{2014}'], stages = ["pre-commit", "commit-msg"] },
+  { id = "trailing-whitespace" },
+  { id = "end-of-file-fixer" },
+  { id = "check-added-large-files" },
+  { id = "check-merge-conflict" },
+  { id = "mixed-line-ending", args = ["--fix=lf"] },
+  { id = "fix-byte-order-marker" },
+  { id = "check-executables-have-shebangs" },
+  { id = "check-shebang-scripts-are-executable" },
+  { id = "check-symlinks" },
+  { id = "destroyed-symlinks" },
+  { id = "deny-pattern", name = "em dash: use a colon, comma or full stop", args = [
+    '\x{2014}',
+  ], stages = ["pre-commit", "commit-msg"] },
 ]
 
 [[repos]]
 repo = "local"
 hooks = [
-    { id = "oxfmt", name = "oxfmt", entry = "oxfmt", language = "system", files = '\.md$' },
-    { id = "actionlint", name = "actionlint", entry = "actionlint", language = "system", files = '^\.github/workflows/' },
+  { id = "oxfmt", name = "oxfmt", entry = "oxfmt", language = "system", files = '\.(md|ya?ml|toml|json)$' },
+  { id = "actionlint", name = "actionlint", entry = "actionlint", language = "system", files = '^\.github/workflows/' },
 ]
