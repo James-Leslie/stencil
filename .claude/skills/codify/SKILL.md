@@ -1,6 +1,6 @@
 ---
 name: codify
-description: Use when the user states a preference, or a comment or doc states a rule, that the repo could enforce.
+description: Make a preference stick when the user asks for it.
 ---
 
 # codify
@@ -11,11 +11,12 @@ This skill decides whether it's worth keeping, then proposes where it goes.
 
 ## 1. Decide
 
-Codify only if all three hold:
+Most of the time, just do it the user's way. Codify only if all three hold:
 
-- **It's about the codebase**, not about how the user likes to work with you. How to
-  show your work, how much to explain, which tool to open: none of that belongs in the
-  repo.
+- **It's for everyone who works here**: the code, or a way of working the project wants
+  from every person and agent in it. A preference that is only the user's own, such as
+  how much to explain or which editor to open, belongs in their own config, such as
+  `~/.claude/CLAUDE.md`: offer to put it there instead.
 - **It would come back.** A future agent, starting fresh in this codebase, would
   plausibly make the same choice again.
 - **It applies everywhere**, not only to the change in front of you.
@@ -34,8 +35,8 @@ Pick the highest place it fits:
    `require-pattern`) cover many rules that apply to every file.
 3. **Make a test catch it**, only if breaking the rule is a bug, such as wrong data or a
    broken permission. A test that guards a preference is clutter.
-4. **Write it down**: one line in the nearest `CLAUDE.md`, or in a skill, only for
-   judgment no tool can make.
+4. **Write it down**, only for judgment no tool can make: one line in the nearest
+   `CLAUDE.md`, or a skill when it's a way of working with steps of its own.
 
 ## 3. Propose
 
