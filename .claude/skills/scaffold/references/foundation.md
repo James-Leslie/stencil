@@ -11,7 +11,9 @@ easier to ignore.
   everything. See the root `mise.toml`: exact pins, a binary backend for oxfmt, and the
   git hooks installed by `postinstall`. A part's dependencies install the same way,
   through a `[deps.<name>]` provider reading a committed lockfile. Providers need
-  `[settings] experimental = true`.
+  `[settings] experimental = true`, and `postinstall` must run
+  `prek install && mise deps install`, or a fresh clone's dependencies only arrive with
+  the first task.
 - **One command checks everything.** `mise run check` runs every check and test, the
   same on every machine and in CI. Each part adds its own `<name>:check` and
   `<name>:test` tasks to it.
