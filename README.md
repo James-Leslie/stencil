@@ -19,12 +19,16 @@ from `mise install`.
 gh repo create <name> --template James-Leslie/stencil --private --clone
 cd <name>
 mise trust && mise install
-claude "/scaffold <what you're building>"
+claude
 ```
 
-`/scaffold` interviews you about the client, the problem and the solution, proposes a
-plan, builds it, and proves that a fresh clone installs and passes its checks. It then
-rewrites this README for the new project and deletes itself.
+Then tell Claude what you're building. It finds `/scaffold` on its own, or you can start
+it yourself with `/scaffold <what you're building>`.
+
+`/scaffold` first asks how much say you want. Then it works out the problem, the
+solution and a stack to match with you, builds it piece by piece, and proves that a
+fresh clone installs and passes its checks. Along the way it rewrites this README and
+`CLAUDE.md` for the new project, and at the end it deletes itself.
 
 ## Principles
 
