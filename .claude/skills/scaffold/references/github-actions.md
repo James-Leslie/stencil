@@ -2,9 +2,11 @@
 
 ## Fixed
 
-`.github/workflows/check.yml` runs the same `mise run check` a person runs. Pin each
-action to the commit of its latest release, with the tag in a trailing comment. Look
-both up when you write the file:
+Stencil's `.github/workflows/check.yml` runs the same `mise run check` a person runs, on
+a Blacksmith runner. Keep it, and add any other job beside it. The Blacksmith GitHub app
+must be installed on the account or organisation that owns the repo, or the job waits
+forever. Pin each action to the commit of its latest release, with the tag in a trailing
+comment, looking both up when you write the job:
 
 ```sh
 tag=$(gh api repos/<owner>/<action>/releases/latest --jq .tag_name)
@@ -28,7 +30,7 @@ permissions:
 
 jobs:
   check:
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-2vcpu-ubuntu-2404
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@<sha> # <tag>

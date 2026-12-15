@@ -14,6 +14,7 @@ Users create a repo from this template, and run `/scaffold` to set it up as thei
 | `prek.toml` | Checks on every file, whatever its language          |
 | `mise.toml` | The tools every project starts with, and `check`     |
 | `.claude/`  | Agent skills, hooks and settings                     |
+| `.github/`  | CI: runs `mise run check` on every push              |
 
 The table above lists only the root. For a subfolder, create a CLAUDE.md inside it:
 agents find it as they work there.
