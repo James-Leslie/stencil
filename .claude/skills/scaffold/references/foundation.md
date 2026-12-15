@@ -28,8 +28,10 @@ easier to ignore.
 - **Tests are few and fast.** Each one times out after about a second, and each part's
   test task has `timeout = "5s"`, a ceiling only the user raises. The first test runs
   the first main flow through its real entry point.
-- **It runs with no secrets.** `.env.example` lists every variable, with defaults that
-  let `mise run dev` start. Local services run in `docker-compose.yml`.
+- **Checks and tests need no secrets.** Tests use local stand-ins, so CI and a fresh
+  clone pass without real keys. The app itself may need them: `.env.example` lists every
+  variable, real values go in the gitignored `.env`, and the app says which is missing.
+  Local services run in `docker-compose.yml`.
 - **Markdown fills the gaps.** See `CLAUDE.md`. A part gets its own `CLAUDE.md` only for
   what the root doesn't say, such as how its tests set up data. Delete any `CLAUDE.md`
   or `README.md` a generator wrote.

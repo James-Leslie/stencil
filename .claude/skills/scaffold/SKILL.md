@@ -51,8 +51,8 @@ Describe the solution in plain terms, before choosing any tools:
   a worker or infrastructure. Say how they talk to each other, and which may depend on
   which.
 - **Data and services**: what it stores and what it calls. Each needs a local stand-in,
-  so the project runs without real keys. Note the secrets it needs, and where their real
-  values live.
+  so its checks and tests run without real keys. Note the secrets it needs, and where
+  their real values live.
 - **What's costly to get wrong**: such as money, personal data, or systems that must
   stay read-only. These get stronger guarantees than the rest.
 
