@@ -33,6 +33,8 @@ jobs:
     steps:
       - uses: actions/checkout@<sha> # <tag>
       - uses: jdx/mise-action@<sha> # <tag>
+        with:
+          version: <min_version in mise.toml>
       - run: mise run check
 ```
 
