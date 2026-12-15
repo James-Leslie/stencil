@@ -13,11 +13,19 @@ commit and doesn't bloat as it grows.
 
 Don't overwhelm the user. Ask one short question at a time, with the answer you'd
 recommend, then wait for theirs. Settle each decision before the ones that depend on it.
-At the end of each of steps 1 to 3, sum up what you settled in a few short lines, and
-move on once the user agrees.
 
-The user makes the calls, and you help them make good ones: explain the options and
-their trade-offs in plain terms, briefly, and say which you'd pick and why.
+First, ask how much say the user wants, and work that way throughout:
+
+- **Teach me**: explain each choice's options and trade-offs in plain terms, say which
+  you'd pick and why, and let them decide. Sum up each of steps 1 to 3 in a few short
+  lines before moving on, and build each piece with them as step 4 describes.
+- **Let me pick**: the same, with a few options and your recommendation but little
+  explanation.
+- **Just tell me**: make the calls yourself, asking only what you can't work out, and
+  say what you chose and why in a line each. Build piece by piece, committing as you go.
+- **One plan**: ask only what you can't work out, then send the whole plan in one
+  message. Once they say go, build it all, committing piece by piece, and walk them
+  through the result at the end.
 
 ## 1. Understand the problem
 
