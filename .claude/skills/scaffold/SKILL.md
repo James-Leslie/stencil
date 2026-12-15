@@ -1,0 +1,107 @@
+---
+name: scaffold
+description: Turn this template into a new project, from interview to green check.
+argument-hint: "[what you're building]"
+---
+
+# scaffold
+
+Work out the project's problem and solution with the user, choose a tech stack to match,
+then build it. Stencil already contains some basic tooling, but more needs adding to
+suit the stack: `references/` says what, so the project ships good code from the first
+commit and doesn't bloat as it grows.
+
+Don't overwhelm the user. Ask one short question at a time, with the answer you'd
+recommend, then wait for theirs. Settle each decision before the ones that depend on it.
+At the end of each of steps 1 to 3, sum up what you settled in a few short lines, and
+move on once the user agrees.
+
+The user makes the calls, and you help them make good ones: explain the options and
+their trade-offs in plain terms, briefly, and say which you'd pick and why.
+
+## 1. Understand the problem
+
+Get the problem clear enough that a new teammate could explain why the project exists:
+
+- **Who it's for**: the people who will use it day to day, and how and where they'll use
+  it. If there's more than one kind, what each may see and do.
+- **What's wrong today**, and what will be different once the project works. That
+  difference is how you'll both know it's done.
+- **The domain's words**: the nouns the users use, which become the code's types and
+  names, and any words to avoid because they mean something else to the users.
+- **What it must fit around**: systems it talks to, where it must be hosted, and rules
+  on data such as where it may be stored.
+- **What it won't do**, so the solution doesn't grow to fill the gap.
+
+## 2. Shape the solution
+
+Describe the solution in plain terms, before choosing any tools:
+
+- **What users do**: the two or three things that matter most, the ones that bring about
+  the change from step 1. The first becomes the first test, and each becomes a flow in
+  the `verify` skill.
+- **The components**: each piece that runs on its own, such as an API, a web app, a CLI,
+  a worker or infrastructure. Say how they talk to each other, and which may depend on
+  which.
+- **Data and services**: what it stores and what it calls. Each needs a local stand-in,
+  so the project runs without real keys. Note the secrets it needs, and where their real
+  values live.
+- **What's costly to get wrong**: such as money, personal data, or systems that must
+  stay read-only. These get stronger guarantees than the rest.
+
+## 3. Choose the stack
+
+The right stack is the one agents can build and maintain well, within what step 1 says
+the project must fit around. Weigh each option on:
+
+- **How well agents know it**: widely used, with good documentation agents can read,
+  ideally an `llms.txt`, and idioms that haven't shifted under them lately.
+- **How fast it says something's wrong**: strict types, and a fast type checker and
+  linter whose errors say how to fix them.
+- **How few ways there are to do a thing**: strong conventions and little magic, so
+  every agent writes it the same way.
+- **How fast it runs locally**: quick to install, start and test, so the suite fits its
+  5-second ceiling.
+
+Tools change faster than your memory of them, so research before you recommend: what's
+current, what's maintained, and how well agents get on with it now. Look too at what
+people are building with agents lately, for novel approaches worth borrowing. For each
+choice, offer the mainstream option first, then a newer one if it would suit agents
+better, with a line on what each is good and bad at for this project. Recommend one, and
+let the user decide.
+
+Choose:
+
+- **Each component**: its language, framework and toolchain. `references/` has guides
+  for some popular toolchains. For any other, set it up with the same ethos, following
+  `foundation.md`.
+- **Data and services**: what runs each one, and its local stand-in.
+- **CI**: it always runs `mise run check`. Settle what else it does, such as deploying,
+  and where to.
+
+## 4. Build it together
+
+Build the project one piece at a time, following `/pair`. Start with the tools, and
+finish with `CLAUDE.md` and `README.md`, which describe everything else. For each piece:
+
+1. **Propose it**: what you'd build next and why, in a line or two. Let the user weigh
+   in.
+2. **Build it**, stage it, and open it in the user's editor.
+3. **Walk them through it**: what each part is for, not line by line, and how it keeps
+   the project producing good code as it grows, such as the mistake it stops or the
+   feedback it gives.
+4. **Commit it** once they're happy, then go back to 1.
+
+`references/foundation.md` says what the root and every component need. Each component's
+guide, `references/github-actions.md`, `references/verify.md` and `references/docs.md`
+cover the rest.
+
+## 5. Finish
+
+Prove the one-step setup: clone the repo into the scratchpad and run `mise install` then
+`mise run check` there, since your own working tree hides missing files and tools. Then
+tell the user what's left: anything a person must install or sign in to outside mise,
+and anything you agreed to leave for later.
+
+This skill will self-destruct in five seconds: delete `.claude/skills/scaffold/` in the
+last commit. The project never needs it again.
