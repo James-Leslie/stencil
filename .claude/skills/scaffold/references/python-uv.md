@@ -36,7 +36,10 @@ the project settles into:
   to `TC003` too: they move imports where the framework can't see them.
 - **What may import what**: such as import-linter or Tach.
 - **Unused code**: such as Vulture.
-- **Tests**: such as pytest, with pytest-timeout for the per-test limit.
+- **Tests**: such as pytest, with pytest-timeout for the per-test limit and pytest-xdist
+  to spread tests over CI's cores. Each process opens its own connections to any
+  database, so name the number of processes rather than `auto`, which takes every core
+  of a developer's machine.
 
 ---
 

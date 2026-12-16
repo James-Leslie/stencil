@@ -54,7 +54,7 @@ the project settles into:
   change the primitive rather than fork it.
 - **Unused code**: such as Knip.
 - **Tests**: such as `bun test`, with Testing Library on happy-dom for a UI. A browser
-  won't start inside the 5-second ceiling.
+  won't start inside the time limit.
 
 ---
 

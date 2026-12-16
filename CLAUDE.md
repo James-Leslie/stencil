@@ -65,6 +65,10 @@ time.
   a crash. A test that could only fail through a deliberate change, such as a new title
   or label, guards a preference: don't write it. Test through the real entry points, so
   tests survive refactoring. `/prune` cleans up what slips through.
+- **Test time limits are the user's budget**, and the brake on tests bloating. When the
+  tests outgrow a limit, cut those that catch nothing, then make the slow ones faster.
+  If they still don't fit, ask the user, with the times from CI. Never raise a limit
+  yourself, least of all inside another change.
 - **Change the primitive, don't fork it.** When something similar exists, such as a
   dropdown, a table or a database helper, redesign it to serve both uses, then build on
   it. A near-copy becomes two patterns for the next agent to choose between.

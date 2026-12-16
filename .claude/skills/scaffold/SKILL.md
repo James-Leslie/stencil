@@ -73,8 +73,8 @@ the project must fit around. Weigh each option on:
   linter whose errors say how to fix them.
 - **How few ways there are to do a thing**: strong conventions and little magic, so
   every agent writes it the same way.
-- **How fast it runs locally**: quick to install, start and test, so the suite fits its
-  5-second ceiling.
+- **How fast it runs**: quick to install, start and test, so the suite fits a time limit
+  of a few seconds, in CI as well as locally.
 
 Tools change faster than your memory of them, so research before you recommend: what's
 current, what's maintained, and how well agents get on with it now. Look too at what
@@ -100,7 +100,7 @@ but not your case for them, so it judges them afresh. Have it read `CLAUDE.md` a
 stands today, and report:
 
 - **Choices that fight the ethos**, such as a tool mise can't pin, a framework with many
-  ways to do one thing, or tests that can't fit the 5-second ceiling.
+  ways to do one thing, or tests that can't fit a few seconds.
 - **Choices that don't fit together**, such as a formatter that can't read another
   tool's files, or a library with no release for the pinned language version.
 - **Choices agents would handle worse** than an alternative, and why.
@@ -136,7 +136,8 @@ app they start: a step you only reasoned about is one nobody has run. Then prove
 CI, which runs on another, often slower, machine and finds what a clone can't, such as a
 test that only passes on a fast laptop: with the user's OK, push the branch, open a pull
 request, and wait for CI to pass. Fix each failure at its cause, where every machine
-gets the fix.
+gets the fix. Then set each test time limit from CI's times, as
+`references/foundation.md` says, and show the user the times and the limits.
 
 Then tell the user what's left: anything a person must install or sign in to outside
 mise, and the features to build next.

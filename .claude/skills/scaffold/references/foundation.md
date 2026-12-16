@@ -33,10 +33,15 @@ easier to ignore.
   owns every kind of file.
 - **The code is shaped by the domain.** Its nouns become types, and the boundaries
   agreed with the user become modules that a check keeps apart.
-- **Tests are few and fast.** Each one times out after about a second, and each part's
-  test task has `timeout = "5s"`, a ceiling only the user raises. The first test runs
-  the first main flow through its real entry point. Fast means fast on the slowest
-  machine that runs them, which is usually CI, not yours.
+- **Tests are few and fast**, and their time limits, which `CLAUDE.md` makes the user's
+  budget, keep them that way. Each test starts with a limit of about a second, and each
+  part's test task with `timeout = "5s"`. Fast means fast on the slowest machine that
+  runs them, usually CI, so the first CI run sets the real limits: about twice what each
+  task and the slowest test take there. Limits are only fair when tests don't fight for
+  the machine, so each part's runner spreads its tests over as many processes as CI has
+  cores, and each test task after the first has `wait_for` on the one before, so no two
+  are timed at once. The first test runs the first main flow through its real entry
+  point.
 - **Checks and tests need no secrets.** Tests use local stand-ins, so CI and a fresh
   clone pass without real keys. The app itself may need them: `.env.example` lists every
   variable, real values go in the gitignored `.env`, and the app says which is missing.
@@ -54,5 +59,5 @@ easier to ignore.
 - `mise run check` runs every part's checks and tests, and passes, in CI as well as on
   your machine.
 - Every part has its own `prek.toml`, and `<name>:check` and `<name>:test` tasks.
-- Every test task has `timeout = "5s"`.
+- Every test task, and every test, has a time limit set from CI's times.
 - The first test runs the first main flow, and isn't a placeholder.
