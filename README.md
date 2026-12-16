@@ -30,6 +30,13 @@ solution and a stack to match with you, builds it piece by piece, and proves tha
 fresh clone installs and passes its checks. Along the way it rewrites this README and
 `CLAUDE.md` for the new project, and at the end it deletes itself.
 
+## Shared skills
+
+The other skills, such as `/codify` and `/prune`, come from
+[claude-skills](https://github.com/James-Leslie/claude-skills), so an improvement there
+reaches every project. Each project keeps its own copy in `.claude/skills/`, and a
+weekly workflow opens a pull request when claude-skills changes.
+
 ## Principles
 
 1. **One step to set up.** Clone, then `mise install`, on any machine. mise is the only

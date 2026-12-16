@@ -8,13 +8,14 @@ Users create a repo from this template, and run `/scaffold` to set it up as thei
 
 ## Where things are
 
-| Where       | What is there                                        |
-| ----------- | ---------------------------------------------------- |
-| `README.md` | Human-friendly explanation of what this project _is_ |
-| `prek.toml` | Checks on every file, whatever its language          |
-| `mise.toml` | The tools every project starts with, and `check`     |
-| `.claude/`  | Agent skills, hooks and settings                     |
-| `.github/`  | CI: runs `mise run check` on every push              |
+| Where              | What is there                                           |
+| ------------------ | ------------------------------------------------------- |
+| `README.md`        | Human-friendly explanation of what this project _is_    |
+| `prek.toml`        | Checks on every file, whatever its language             |
+| `mise.toml`        | The tools every project starts with, and `check`        |
+| `.claude/`         | Agent skills, hooks and settings                        |
+| `.github/`         | CI: runs `mise run check` on every push                 |
+| `skills-lock.json` | The commit of claude-skills each shared skill came from |
 
 The table above lists only the root. For a subfolder, create a CLAUDE.md inside it:
 agents find it as they work there.
@@ -31,14 +32,20 @@ load on their own only when you open a file with Read or Edit, never through `ca
   commit. `mise run check` runs every check on every file.
 - **Dependencies** go in through each component's package manager, such as `uv add` or
   `bun add`, never by editing a manifest by hand, so the lockfile stays in step.
+- **Skills always live in the repo**, in `.claude/skills/`, never as a plugin or a
+  user-level install, so every clone, CI run and cloud session has the same ones. Those
+  from [claude-skills](https://github.com/James-Leslie/claude-skills) are copies pinned
+  in `skills-lock.json`: change them there, never here.
 
-| Command                        | What it does                                                                      |
-| ------------------------------ | --------------------------------------------------------------------------------- |
-| `mise install`                 | Installs every tool, the git hooks and every component's dependencies             |
-| `mise run check`               | Runs every check on every file                                                    |
-| `mise use --pin <tool>@latest` | Adds a tool at its newest version, as an exact pin                                |
-| `mise outdated --bump`         | Lists the tools that are behind. Changes nothing                                  |
-| `mise up --bump <tools>`       | Updates and re-pins the tools named. Without names it bumps your global tools too |
+| Command                        | What it does                                                                                 |
+| ------------------------------ | -------------------------------------------------------------------------------------------- |
+| `mise install`                 | Installs every tool, the git hooks and every component's dependencies                        |
+| `mise run check`               | Runs every check on every file                                                               |
+| `mise use --pin <tool>@latest` | Adds a tool at its newest version, as an exact pin                                           |
+| `mise outdated --bump`         | Lists the tools that are behind. Changes nothing                                             |
+| `mise up --bump <tools>`       | Updates and re-pins the tools named. Without names it bumps your global tools too            |
+| `mise run skills:update`       | Brings the skills from claude-skills up to date, as a weekly workflow does in a pull request |
+| `mise run skills check`        | Fails if a skill from claude-skills is behind, or was changed here                           |
 
 ## How you work
 

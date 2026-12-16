@@ -1,0 +1,42 @@
+name: skills
+
+on:
+  schedule:
+    - cron: "0 20 * * 0"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          version: 2026.12.8
+      - run: mise run skills:update
+      - name: Open a pull request with the update
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: skills-update
+        run: |
+          git add --all .claude/skills skills-lock.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch --create "$BRANCH"
+          git commit --message "Update the skills from claude-skills"
+          git push --force origin "$BRANCH"
+          if [ "$(gh pr list --head "$BRANCH" --json number --jq length)" = 0 ]; then
+            gh pr create --head "$BRANCH" --title "Update the skills from claude-skills" \
+              --body "The latest skills from claude-skills, by the weekly skills workflow."
+          fi
+      - name: Fail if a project changed a shared skill
+        run: mise run skills check

@@ -2,9 +2,18 @@
 
 ## Fixed
 
-Stencil's `.github/workflows/check.yml` runs the same `mise run check` a person runs.
-Keep it, and add any other job beside it. Pin each action to the commit of its latest
-release, with the tag in a trailing comment, looking both up when you write the job:
+Stencil's `.github/workflows/check.yml` runs the same `mise run check` a person runs,
+and `skills.yml` opens a weekly pull request when claude-skills changes. Keep both, and
+add any other job beside them. `skills.yml` can only open its pull request once the repo
+lets GitHub Actions create one:
+
+```sh
+gh api -X PUT repos/<owner>/<repo>/actions/permissions/workflow \
+  -f default_workflow_permissions=read -F can_approve_pull_request_reviews=true
+```
+
+Pin each action to the commit of its latest release, with the tag in a trailing comment,
+looking both up when you write the job:
 
 ```sh
 tag=$(gh api repos/<owner>/<action>/releases/latest --jq .tag_name)

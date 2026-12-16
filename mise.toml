@@ -12,3 +12,13 @@ postinstall = "prek install"
 [tasks.check]
 description = "Every check prek runs on commit, on every file"
 run = "prek run --all-files"
+
+[tasks.skills]
+description = "The skills CLI, which keeps the skills from claude-skills up to date"
+tools = { node = "26.15.0", "npm:skills" = "1.11.0" }
+env = { DISABLE_TELEMETRY = "1" }
+run = "skills"
+
+[tasks."skills:update"]
+description = "Bring the skills from claude-skills up to date, adding new ones and removing deleted ones"
+run = "mise run skills update --project --yes --discover --prune"
