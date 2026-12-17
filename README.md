@@ -59,5 +59,5 @@ weekly workflow opens a pull request when claude-skills changes.
 
 - [mise](https://mise.jdx.dev)
 - [prek](https://prek.j178.dev)
-- [All Code Is Slop (Except Mine)](https://ai.engineer/talks/O_zcc6Xl12g-all-code-is-slop-except-mine),
-  Lauren Tan's talk that shaped the principles
+- [All Code Is Slop (Except Mine)](https://ai.engineer/talks/O_zcc6Xl12g-all-code-is-slop-except-mine)
+- [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/)
