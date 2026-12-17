@@ -1,8 +1,8 @@
 {
   "skills": {
     "codify": {
-      "commit": "de47da1dc1e31e4e9dcd69742971325ee1aac9b2",
-      "computedHash": "bcb30fd2e70e567b1e2aa88fe3d5233765c2672e861c5da90b732188bfd63d10",
+      "commit": "2570539d9cfbab32bea8b8e33f093c457ac08f7d",
+      "computedHash": "27eae62900d6eb910f4e3218d3d183bdffa3ac6e266c8c8882739e83ec89d041",
       "installMode": "copy",
       "skillPath": "skills/codify/SKILL.md",
       "source": "James-Leslie/claude-skills",
@@ -25,8 +25,8 @@
       "sourceType": "github"
     },
     "retro": {
-      "commit": "de47da1dc1e31e4e9dcd69742971325ee1aac9b2",
-      "computedHash": "d2847f01916d90b7466fa5b980706cb9ebc845bfb9fe5b2237853b59aa34abe8",
+      "commit": "2570539d9cfbab32bea8b8e33f093c457ac08f7d",
+      "computedHash": "943fe889b285a6f70912fa96d9bb0131eaa96203556d5970af270eb29d44db5a",
       "installMode": "copy",
       "skillPath": "skills/retro/SKILL.md",
       "source": "James-Leslie/claude-skills",
