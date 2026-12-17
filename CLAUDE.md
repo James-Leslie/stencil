@@ -72,3 +72,4 @@ time.
 - **Change the primitive, don't fork it.** When something similar exists, such as a
   dropdown, a table or a database helper, redesign it to serve both uses, then build on
   it. A near-copy becomes two patterns for the next agent to choose between.
+- **`/prune` every change before you push it**.
